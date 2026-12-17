@@ -1,0 +1,21 @@
+### Gửi bài nộp (trả 202 Accepted và đẩy việc vào hàng đợi)
+POST http://localhost:5000/api/submissions
+Content-Type: application/json
+
+{
+  "assignmentId": 1,
+  "studentId": "SV001",
+  "answerText": "Bai lam thu nghiem hang doi RabbitMQ voi do dai tren 40 ky tu"
+}
+
+### Tra cứu trạng thái bài nộp tồn tại (200 OK)
+GET http://localhost:5000/api/submissions/1001
+
+### Tra cứu bài nộp không tồn tại (404 Not Found)
+GET http://localhost:5000/api/submissions/9999
+
+### Gửi JSON hỏng (400 Bad Request, không vào hàng đợi)
+POST http://localhost:5000/api/submissions
+Content-Type: application/json
+
+{ abc
